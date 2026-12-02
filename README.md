@@ -4,6 +4,9 @@ A branded iPhone app for The Wellness Way: **watch**, **shop**, **find a clinic*
 
 This repository contains demo media only (screenshots and a walkthrough video).
 
+## Clickthrough
+[`index.html`](index.html) — an interactive, clickable version of the app built from the real screenshots. Download or clone the repo and open `index.html` in a browser.
+
 ## Walkthrough
 [`TWW_App_Demo.mp4`](TWW_App_Demo.mp4) — about 35 seconds: Home, Find a Clinic, Shop, Watch, Community.
 
