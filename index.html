@@ -58,7 +58,7 @@ const TABS = [[50,1820,200,130,"home"],[250,1820,100,130,"watch"],[390,1820,100,
 const QUICK = [[60,520,150,220,"clinic"],[250,520,200,220,"toast:Opens myneohealth.app in a secure browser sheet"],[490,520,160,220,"watch"],[690,520,200,220,"join"]];
 const SCREENS = {
   onboarding: {img:"00-onboarding.png", label:"Onboarding", sub:"Pick goals, then opt in to reminders and location", hot:[
-    [332,1690,256,100,"home"],[370,1815,180,45,"home"]]},
+    [332,1613,256,100,"home"],[256,1752,410,40,"signin"],[370,1825,180,45,"home"]]},
   home: {img:"01-home.png", label:"Home", sub:"Live-show countdown, quick actions, shop, episodes", hot:[
     ...QUICK,[37,266,846,200,"watch"],[37,870,900,250,"shop"],...TABS]},
   homeP: {img:"02-home-personalized.png", label:"Home, personalized", sub:"Patient card, your challenge, picks for your goals", hot:[
@@ -72,13 +72,15 @@ const SCREENS = {
   joined: {img:"05-community.png", label:"Community, in a challenge", sub:"Daily check-in and streak", hot:[
     [68,530,380,40,"url:https://mypowerproducts.com"],[68,625,250,100,"toast:Checked in for today (demo)"],[760,640,100,50,"join"],...TABS]},
   me: {img:"07-me.png", label:"Me", sub:"TWW sign-in, patient portal, clinics", hot:[
-    [83,1015,410,100,"shop"],[83,1475,435,100,"toast:Opens myneohealth.app in a secure browser sheet"],[37,1766,846,115,"clinic"],...TABS]},
+    [83,1015,410,100,"signin"],[83,1475,435,100,"toast:Opens myneohealth.app in a secure browser sheet"],[37,1766,846,115,"clinic"],...TABS]},
+  signin: {img:"10-sign-in.png", label:"Sign in or register", sub:"The TWW website's own login, shared with the shop", hot:[
+    [36,180,168,100,"back"]]},
   clinic: {img:"08-find-a-clinic.png", label:"Find a Clinic", sub:"Map and list from the website's clinic data", hot:[
     [715,180,170,100,"back"]]},
   live: {img:"09-watch-live-page.png", label:"Live show page", sub:"The ADP live page, cookie banner handled", hot:[
     [38,112,172,100,"back"]]},
 };
-const ORDER = ["onboarding","home","homeP","watch","shop","join","joined","me","clinic","live"];
+const ORDER = ["onboarding","home","homeP","watch","shop","join","joined","me","signin","clinic","live"];
 const IMG = document.getElementById("img"), SCR = document.getElementById("screen"), TOAST = document.getElementById("toast");
 let current = "home", history = [], toastTimer;
 
