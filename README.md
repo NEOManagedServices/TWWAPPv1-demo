@@ -21,4 +21,4 @@ Screens: Onboarding, Home (plain and personalized), Watch, Shop, Community (with
 - **Watch** — the live show page, the A Different Perspective episode archive, and YouTube videos.
 - **Shop** — the Wellness Way store in a branded in-app view with category shortcuts, cart and account.
 - **Community** — 30-day challenges with daily check-ins and streaks (joining Power of Protein opens mypowerproducts.com), Skool, site news, social links.
-- **Me** — patient portal (myneohealth) shortcut, goals, clinic finder, reminders.
+- **Me** — Sign in with TWW (your shop login), patient portal (myneohealth) shortcut, goals, clinic finder, reminders.
