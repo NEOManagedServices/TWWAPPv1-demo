@@ -53,12 +53,12 @@ nav.list button.on{background:var(--navy);color:#fff}nav.list button.on small{co
 const DIR = "screenshots/iPhone-18-Pro/";
 const W = 920, H = 2000;
 // Screen id → image, label, hotspots [x, y, w, h, action] in the 920x2000 coordinate space of the screenshot.
-// action: a screen id | "back" | "toast:message"
+// action: a screen id | "back" | "toast:message" | "url:https://..." (opens in a new tab)
 const TABS = [[50,1820,200,130,"home"],[250,1820,100,130,"watch"],[390,1820,100,130,"shop"],[510,1820,190,130,"join"],[690,1820,170,130,"me"]];
 const QUICK = [[60,520,150,220,"clinic"],[250,520,200,220,"toast:Opens myneohealth.app in a secure browser sheet"],[490,520,160,220,"watch"],[690,520,200,220,"join"]];
 const SCREENS = {
   onboarding: {img:"00-onboarding.png", label:"Onboarding", sub:"Pick goals, then opt in to reminders and location", hot:[
-    [332,1613,256,100,"home"],[330,1825,260,50,"home"],[190,1755,540,45,"toast:Opens myneohealth.app for existing patients"]]},
+    [332,1690,256,100,"home"],[370,1815,180,45,"home"]]},
   home: {img:"01-home.png", label:"Home", sub:"Live-show countdown, quick actions, shop, episodes", hot:[
     ...QUICK,[37,266,846,200,"watch"],[37,870,900,250,"shop"],...TABS]},
   homeP: {img:"02-home-personalized.png", label:"Home, personalized", sub:"Patient card, your challenge, picks for your goals", hot:[
@@ -68,9 +68,9 @@ const SCREENS = {
     [73,752,254,100,"live"],[360,770,400,80,"toast:Reminder 15 minutes before the Saturday show"],...TABS]},
   shop: {img:"04-shop.png", label:"Shop", sub:"The Wellness Way store, branded in-app", hot:[...TABS]},
   join: {img:"06-community-join.png", label:"Community", sub:"Join a 30-day challenge, Skool, news", hot:[
-    [68,695,360,45,"toast:Opens mypowerproducts.com in a secure browser sheet"],[68,756,344,100,"joined"],[37,943,846,200,"toast:Opens the Skool community"],...TABS]},
+    [68,695,360,45,"url:https://mypowerproducts.com"],[68,756,344,100,"joined"],[37,943,846,200,"toast:Opens the Skool community"],...TABS]},
   joined: {img:"05-community.png", label:"Community, in a challenge", sub:"Daily check-in and streak", hot:[
-    [68,530,380,40,"toast:Opens mypowerproducts.com in a secure browser sheet"],[68,625,250,100,"toast:Checked in for today (demo)"],[760,640,100,50,"join"],...TABS]},
+    [68,530,380,40,"url:https://mypowerproducts.com"],[68,625,250,100,"toast:Checked in for today (demo)"],[760,640,100,50,"join"],...TABS]},
   me: {img:"07-me.png", label:"Me", sub:"Patient portal, clinics, reminders", hot:[
     [82,969,436,100,"toast:Opens myneohealth.app in a secure browser sheet"],[37,1260,846,115,"clinic"],
     [37,1380,846,115,"toast:Opens the Skool community"],[37,1498,846,115,"toast:Opens thewellnessway.com"],
@@ -92,9 +92,9 @@ function show(id, push = true) {
   SCR.querySelectorAll(".hot").forEach(h => h.remove());
   s.hot.forEach(([x, y, w, h, act]) => {
     const b = document.createElement("button");
-    b.className = "hot"; b.setAttribute("aria-label", act.startsWith("toast:") ? act.slice(6) : "Go to " + (SCREENS[act]?.label || "previous screen"));
+    b.className = "hot"; b.setAttribute("aria-label", act.startsWith("toast:") ? act.slice(6) : act.startsWith("url:") ? "Open " + act.slice(4) : "Go to " + (SCREENS[act]?.label || "previous screen"));
     Object.assign(b.style, {left: x/W*100+"%", top: y/H*100+"%", width: w/W*100+"%", height: h/H*100+"%"});
-    b.onclick = () => act === "back" ? goBack() : act.startsWith("toast:") ? say(act.slice(6)) : show(act);
+    b.onclick = () => act === "back" ? goBack() : act.startsWith("toast:") ? say(act.slice(6)) : act.startsWith("url:") ? window.open(act.slice(4), "_blank", "noopener") : show(act);
     SCR.appendChild(b);
   });
   document.querySelectorAll("#list button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
