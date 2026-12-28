@@ -61,7 +61,7 @@ const SCREENS = {
   onboarding: {img:"00-onboarding.png", label:"Onboarding", sub:"Pick goals, then opt in to reminders and location", hot:[
     [46,1622,828,98,"home"],[250,1765,420,45,"signin"],[360,1840,200,45,"home"]]},
   home: {img:"01-home.png", label:"Home", sub:"Live-show countdown, quick actions (clinics, patient portal, watch, protein calculator), shop, episodes", hot:[
-    ...QUICK,REMIND,[456,866,260,98,"watch"],[770,1465,120,60,"shop"],[38,1548,882,250,"shop"],...TABS]},
+    ...QUICK,REMIND,[456,866,260,98,"watch"],[38,1462,844,330,"healthHome"],...TABS]},
   homeP: {img:"02-home-personalized.png", label:"Home, personalized", sub:"Patient card, your challenge, picks for your goals", hot:[
     ...QUICK,REMIND,[456,866,260,98,"watch"],[38,1464,844,150,"toast:Opens myneohealth.app (records, messages, bills)"],
     [760,1695,130,50,"joined"],...TABS]},
@@ -74,17 +74,21 @@ const SCREENS = {
     [256,680,424,100,"toast:Checked in for today (demo)"],[750,800,120,50,"join"],[38,942,844,210,"toast:Opens the Skool community"],...TABS]},
   me: {img:"07-me.png", label:"Me", sub:"TWW sign-in, patient portal, tools", hot:[
     [78,662,370,100,"signin"],[472,662,370,100,"signin"],[38,834,844,206,"toast:Opens myneohealth.app in a secure browser sheet"],
-    [38,1192,844,118,"protein"],[38,1310,844,118,"clinic"],...TABS]},
+    [38,1192,844,118,"protein"],[38,1310,844,118,"clinic"],[38,1428,844,118,"health"],...TABS]},
   signin: {img:"10-sign-in.png", label:"Sign in or register", sub:"The TWW website's own login, shared with the shop", hot:[
     [38,180,166,100,"back"]]},
   protein: {img:"11-protein-calculator.png", label:"Protein calculator", sub:"Daily protein from weight, activity and goal", hot:[
     [39,178,166,103,"back"],[708,178,175,103,"toast:Clears the form"],[37,1796,846,97,"toast:Recalculates your daily protein"]]},
+  healthHome: {img:"12-home-apple-health.png", label:"Home with Apple Health", sub:"Today's steps, sleep and workouts (sample data), read-only and on this phone", hot:[
+    ...QUICK,REMIND,[456,866,260,98,"watch"],[700,1458,190,64,"health"],[38,1530,844,250,"health"],...TABS]},
+  health: {img:"13-apple-health.png", label:"Apple Health", sub:"What the app reads, what it never does, connect or disconnect", hot:[
+    [715,178,168,103,"back"]]},
   clinic: {img:"08-find-a-clinic.png", label:"Find a Clinic", sub:"Map and list from the website's clinic data", hot:[
     [715,178,168,103,"back"]]},
   live: {img:"09-watch-live-page.png", label:"Live show page", sub:"The ADP live page, cookie banner handled", hot:[
     [38,144,166,98,"back"]]},
 };
-const ORDER = ["onboarding","home","homeP","watch","shop","join","joined","me","signin","protein","clinic","live"];
+const ORDER = ["onboarding","home","homeP","watch","shop","join","joined","me","signin","protein","healthHome","health","clinic","live"];
 const IMG = document.getElementById("img"), SCR = document.getElementById("screen"), TOAST = document.getElementById("toast");
 let current = "home", history = [], toastTimer;
 
