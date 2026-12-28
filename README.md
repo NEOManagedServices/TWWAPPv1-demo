@@ -4,6 +4,8 @@ A branded iPhone app for The Wellness Way: **watch**, **shop**, **find a clinic*
 
 This repository contains demo media only (screenshots and a walkthrough video).
 
+**Look:** a dark, modern iOS design: near-black background with a soft green glow, frosted-glass cards, Wellness Way green for actions and the live-show card, and system Liquid Glass bars.
+
 ## Clickthrough
 **[Open the clickthrough](https://neomanagedservices.github.io/TWWAPPv1-demo/)** — an interactive, clickable version of the app built from the real screenshots.
 
@@ -16,10 +18,10 @@ Screens: Onboarding, Home (plain and personalized), Watch, Shop, Community (with
 
 ## What it does
 - **Onboarding** — pick your goals, opt in to a live-show reminder, optionally share location for clinic distance.
-- **Home** — countdown to the Saturday live show, quick actions, continue watching, your challenge, picks for your goals, shop shortcuts, latest episodes.
+- **Home** — green live-show card with a countdown, Remind me and Watch; quick actions, continue watching, your challenge, picks for your goals, shop shortcuts, latest episodes.
 - **Find a Clinic** — map and list of Wellness Way clinics with hours, call, directions and booking.
 - **Watch** — the live show page, the A Different Perspective episode archive, and YouTube videos.
 - **Shop** — the Wellness Way store in a branded in-app view with category shortcuts, cart and account.
-- **Community** — 30-day challenges with daily check-ins and streaks (joining Power of Protein opens mypowerproducts.com), Skool, site news, social links.
-- **Protein calculator** — daily protein target from goal weight, activity, goal and conditions; from Home, Me and your Power of Protein challenge.
+- **Community** — the Power 30 challenge with daily check-ins, a progress ring and streaks; Skool, site news, social links.
+- **Protein calculator** — daily protein target from goal weight, activity, goal and conditions; from Home and Me.
 - **Me** — Sign in or register with TWW (the website login, also offered at setup), patient portal (myneohealth) shortcut, goals, clinic finder, reminders.
